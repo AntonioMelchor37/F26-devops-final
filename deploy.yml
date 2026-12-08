@@ -17,11 +17,12 @@
     - name: clone repository
       ansible.builtin.git:
         repo: https://github.com/AntonioMelchor37/F26-devops-final.git
-        dest: ~/awesome_docker
+        dest: ./F26-devops-final
         version: master
+        update: yes
 
     - name: build app image
-      community.docker.docker_image_build:
+      community.docker.docker_image:
         name: url-shortener
         build:
           path: ./F26-devops-final
@@ -33,4 +34,5 @@
         name: the_container
         image: url-shortener
         state: started
-        ports: "localhost:3000"
+        ports:
+          - "3000:3000"
