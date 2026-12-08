@@ -21,7 +21,7 @@
         version: master
 
     - name: build app image
-      community.docker_image_build:
+      community.docker.docker_image_build:
         name: url-shortener
         build:
           path: ./F26-devops-final
