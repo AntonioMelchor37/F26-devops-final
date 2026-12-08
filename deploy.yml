@@ -9,7 +9,28 @@
 
   tasks:
     - name: install git
-      ansible.builtin.apt:
+      ansible.builtin.package:
         name:
           - git
         state: present
+
+    - name: clone repository
+      ansible.builtin.git:
+        repo: https://github.com/AntonioMelchor37/F26-devops-final.git
+        dest: ~/
+        version: master
+
+    - name: build app image
+      community.docker_image_build:
+        name: url-shortener
+        build:
+          path: ./F26-devops-final
+          pull: true
+          state: present
+
+    - name: creating container
+      community.docker.docker_container:
+        name: the_container
+        image: url-shortener
+        state: started
+        ports: "localhost:3000"
