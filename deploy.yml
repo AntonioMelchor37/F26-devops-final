@@ -17,7 +17,7 @@
     - name: clone repository
       ansible.builtin.git:
         repo: https://github.com/AntonioMelchor37/F26-devops-final.git
-        dest: ~/
+        dest: ~/awesome_docker
         version: master
 
     - name: build app image
