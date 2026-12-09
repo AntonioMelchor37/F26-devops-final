@@ -24,6 +24,7 @@
     - name: build app image
       community.docker.docker_image:
         name: url-shortener
+        source: build
         build:
           path: ./F26-devops-final
           pull: true
