@@ -36,6 +36,6 @@
         image: url-shortener
         state: started
         env:
-          BASE_URL: "http://34.31.88.78:3000/"
+          BASE_URL: "http://34.31.88.78:3000"
         ports:
           - "3000:3000"
