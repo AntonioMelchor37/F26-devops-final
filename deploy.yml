@@ -28,7 +28,6 @@
         build:
           path: ./F26-devops-final
           pull: true
-          state: present
 
     - name: creating container
       community.docker.docker_container:
