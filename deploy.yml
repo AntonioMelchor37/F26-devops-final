@@ -25,6 +25,7 @@
       community.docker.docker_image:
         name: url-shortener
         source: build
+        force_source: true
         build:
           path: ./F26-devops-final
           pull: true
@@ -34,5 +35,7 @@
         name: the_container
         image: url-shortener
         state: started
+        env:
+          BASE_URL: "http://localhost:3000/"
         ports:
           - "3000:3000"
